@@ -1,11 +1,12 @@
 {
   "/_not-found/page": "/_not-found",
-  "/(main)/accounts/page": "/accounts",
+  "/login/page": "/login",
   "/(main)/invoices/page": "/invoices",
   "/(main)/kyc/page": "/kyc",
+  "/(main)/accounts/page": "/accounts",
   "/(main)/ledger/page": "/ledger",
-  "/(main)/page": "/",
   "/forgot-password/page": "/forgot-password",
-  "/login/page": "/login",
-  "/signup/page": "/signup"
+  "/(main)/page": "/",
+  "/signup/page": "/signup",
+  "/dashboard/page": "/dashboard"
 }

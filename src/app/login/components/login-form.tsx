@@ -1,4 +1,3 @@
-
 'use client'
 
 import { useState } from 'react'
@@ -14,12 +13,8 @@ import { Button } from '@/components/ui/button'
 import {
   Card,
   CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
 } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
 import { Loader2 } from 'lucide-react'
 
 export default function LoginForm() {
@@ -36,7 +31,7 @@ export default function LoginForm() {
     if (!email || !password) {
       toast({
         title: 'Error',
-        description: 'Please enter both email/phone and password.',
+        description: 'Please enter both mobile number and password.',
         variant: 'destructive',
       })
       setIsLoading(false)
@@ -49,14 +44,14 @@ export default function LoginForm() {
         title: 'Success',
         description: 'Logged in successfully!',
       })
-      router.push('/dashboard') // Redirect to dashboard
+      router.push('/dashboard') // Redirect to dashboard page
     } catch (error: any) {
       console.error('Login error:', error)
       let errorMessage = 'An unexpected error occurred. Please try again.'
       if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
-        errorMessage = 'Invalid credentials. Please check your email and password.'
+        errorMessage = 'Invalid credentials. Please check your mobile number and password.'
       } else if (error.code === 'auth/invalid-email') {
-        errorMessage = 'Please enter a valid email address.'
+        errorMessage = 'Please enter a valid mobile number.'
       }
       toast({
         title: 'Login Failed',
@@ -69,79 +64,73 @@ export default function LoginForm() {
   }
 
   return (
-    <div className="w-full max-w-md px-4">
-      <Card className="w-full bg-background border-none shadow-lg rounded-2xl p-4">
-        <CardHeader className="text-center">
-          <div className="mx-auto mb-4">
-            <Image src="/bank.svg" alt="GEMBank Logo" width={80} height={80} />
-          </div>
-          <CardTitle className="text-2xl font-bold text-foreground">
-            Welcome to GEMBank
-          </CardTitle>
-          <CardDescription className="text-muted-foreground">
-            Login to your account
-          </CardDescription>
-        </CardHeader>
+    <div className="relative w-full max-w-sm px-4">
+        <div className="absolute top-4 right-4 text-sm text-muted-foreground">
+            EN | बोर | वाजर
+        </div>
+      <Card className="w-full bg-background border-none shadow-2xl rounded-2xl p-8">
+        <div className="flex justify-center mb-6">
+          <Image src="/bank.svg" alt="GEMBank Logo" width={100} height={100} />
+        </div>
+        <h1 className="text-2xl font-bold text-center text-foreground mb-2">Welcome to GEMBank</h1>
         <CardContent>
-          <form onSubmit={handleLogin}>
-            <div className="grid gap-6">
-              <div className="grid gap-2">
-                <Label htmlFor="email">Email or Mobile Number</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="Enter your email or mobile number"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  disabled={isLoading}
-                />
-              </div>
-              <div className="grid gap-2">
-                <Label htmlFor="password">Password</Label>
-                <Input
-                  id="password"
-                  type="password"
-                  placeholder="Password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  disabled={isLoading}
-                />
-              </div>
-              <Button
-                type="submit"
-                className="w-full bg-primary text-primary-foreground rounded-full text-lg py-6"
+          <form onSubmit={handleLogin} className="grid gap-6">
+            <div className="grid gap-2">
+              <Input
+                id="mobile"
+                type="text"
+                placeholder="Mobile Number"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 disabled={isLoading}
+                className="rounded-full"
+              />
+            </div>
+            <div className="grid gap-2">
+              <Input
+                id="password"
+                type="password"
+                placeholder="Password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                disabled={isLoading}
+                className="rounded-full"
+              />
+            </div>
+            <Button
+              type="submit"
+              className="w-full bg-yellow-400 text-black rounded-full text-lg py-6 hover:bg-yellow-500"
+              disabled={isLoading}
+            >
+              {isLoading ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Please wait
+                </>
+              ) : (
+                'Login'
+              )}
+            </Button>
+            <div className="flex justify-between text-sm mt-2">
+              <Link
+                href="/forgot-password"
+                className="underline text-muted-foreground"
               >
-                {isLoading ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Please wait
-                  </>
-                ) : (
-                  'Login'
-                )}
-              </Button>
-              <div className="flex justify-between text-sm mt-2">
-                <Link
-                  href="/forgot-password"
-                  className="underline text-muted-foreground"
-                >
-                  Forgot Password?
-                </Link>
-                <Link
-                  href="/signup"
-                  className="underline text-muted-foreground"
-                >
-                  New User? Sign Up
-                </Link>
-              </div>
+                Forgot Password?
+              </Link>
+              <Link
+                href="/signup"
+                className="underline text-muted-foreground"
+              >
+                New User? Sign Up
+              </Link>
             </div>
           </form>
         </CardContent>
       </Card>
-      <footer className="absolute bottom-4 left-1/2 -translate-x-1/2 text-center text-xs text-muted-foreground">
+      <footer className="text-center text-xs text-muted-foreground mt-4">
         Developed by priyal rajput
       </footer>
     </div>
